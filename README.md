@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/divyamarora595/build-day-06/actions/workflows/test.yml"><img src="https://github.com/divyamarora595/build-day-06/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+  <a href="https://github.com/divyamarora595/whichlayer/actions/workflows/test.yml"><img src="https://github.com/divyamarora595/whichlayer/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-ffb000" alt="Python 3.10 or newer">
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS-ffb000" alt="Linux and macOS">
   <img src="https://img.shields.io/badge/dependencies-none-ffb000" alt="No dependencies">
@@ -34,13 +34,13 @@ Shift+Enter sends an unfinished prompt in some AI coding agents. The system, the
 ## Install and run
 
 ```sh
-pipx install git+https://github.com/divyamarora595/build-day-06
+pipx install git+https://github.com/divyamarora595/whichlayer
 whichlayer     # first, outside tmux
 tmux
 whichlayer     # then inside
 ```
 
-With uv: `uvx --from git+https://github.com/divyamarora595/build-day-06 whichlayer`
+With uv: `uvx --from git+https://github.com/divyamarora595/whichlayer whichlayer`
 
 Needs Python 3.10 or newer on Linux or macOS. No other Python packages.
 
