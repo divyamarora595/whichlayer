@@ -15,7 +15,9 @@
 </p>
 
 <p align="center">
+  <a href="https://divyamarora595.github.io/whichlayer/">Website</a> &middot;
   <a href="#install-and-run">Install</a> &middot;
+  <a href="docs/guide.md">User guide</a> &middot;
   <a href="#features">Features</a> &middot;
   <a href="#verdicts">Verdicts</a> &middot;
   <a href="#compared-with-other-tools">Compare</a> &middot;
@@ -84,6 +86,15 @@ The fix is for you to apply. Here the two printed tmux lines are in `~/.tmux.con
 ### Prints JSON
 
 ![The JSON result with the captured bytes and tmux settings](docs/screenshots/6-json.png)
+
+## Documentation
+
+| Page | What is in it |
+| --- | --- |
+| [User guide](docs/guide.md) | A run from start to finish, flags, exit codes and JSON |
+| [Verdicts and fixes](docs/verdicts.md) | What each result means and the lines to add |
+| [How it works](docs/how-it-works.md) | The layers, the keyboard modes and the tmux rules |
+| [Privacy](docs/privacy.md) | What it reads and saves |
 
 ## Verdicts
 

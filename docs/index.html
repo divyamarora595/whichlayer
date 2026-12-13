@@ -77,66 +77,19 @@ and a script pressed the keys.</p>
 <div id="run">
 <section class="scene" data-system="Shift kept" data-terminal="Shift kept" data-tmux="not run yet">
 <h3>1. Outside tmux</h3>
-<pre tabindex="0" role="region" aria-label="1. Outside tmux, terminal output"><span class="line">$ whichlayer</span>
-<span class="line">whichlayer: Shift+Enter, outside tmux.</span>
-<span class="line">Kitty protocol query: supported.</span>
-<span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: ESC [13;2u  (hex 1b 5b 31 33 3b 32 75)</span>
-<span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line"> </span>
-<span class="line result">Result: PASS. Shift+Enter arrives with its modifier at your terminal. Nothing is broken at this layer. The app must request the kitty keyboard protocol (CSI &gt; 1 u).</span>
-<span class="line">Run again: whichlayer --key shift+enter</span>
-<span class="line">Last run: FAIL. This run: PASS.</span></pre>
+<pre tabindex="0" role="region" aria-label="1. Outside tmux, terminal output"><span class="line">$ whichlayer</span><span class="line">whichlayer: Shift+Enter, outside tmux.</span><span class="line">Kitty protocol query: supported.</span><span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: ESC [13;2u  (hex 1b 5b 31 33 3b 32 75)</span><span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line"> </span><span class="line result">Result: PASS. Shift+Enter arrives with its modifier at your terminal. Nothing is broken at this layer. The app must request the kitty keyboard protocol (CSI &gt; 1 u).</span><span class="line">Run again: whichlayer --key shift+enter</span><span class="line">Last run: FAIL. This run: PASS.</span></pre>
 </section>
 <section class="scene" data-system="Shift kept" data-terminal="Shift kept" data-tmux="drops Shift">
 <h3>2. Inside tmux</h3>
-<pre tabindex="0" role="region" aria-label="2. Inside tmux, terminal output"><span class="line">$ whichlayer</span>
-<span class="line">whichlayer: Shift+Enter, inside tmux.</span>
-<span class="line">Kitty protocol query: not supported.</span>
-<span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line"> </span>
-<span class="line result">Result: FAIL. Shift+Enter is correct outside tmux and lost inside. tmux drops the modifier.</span>
-<span class="line">Compared with the run outside tmux on 2026-12-13.</span>
-<span class="line">Fix:</span>
-<span class="line">  Add to ~/.tmux.conf:</span>
-<span class="line">  set -s extended-keys on</span>
-<span class="line">  set -as terminal-features &#x27;xterm-256color:extkeys&#x27;</span>
-<span class="line">  Then run: tmux source-file ~/.tmux.conf</span>
-<span class="line">  Then detach and attach tmux again.</span>
-<span class="line">  Your terminal does not send this key in the mode tmux asks for.</span>
-<span class="line">  In your terminal settings, bind Shift+Enter to send this sequence: ESC [13;2u</span>
-<span class="line">Run again: whichlayer --key shift+enter</span></pre>
+<pre tabindex="0" role="region" aria-label="2. Inside tmux, terminal output"><span class="line">$ whichlayer</span><span class="line">whichlayer: Shift+Enter, inside tmux.</span><span class="line">Kitty protocol query: not supported.</span><span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line"> </span><span class="line result">Result: FAIL. Shift+Enter is correct outside tmux and lost inside. tmux drops the modifier.</span><span class="line">Compared with the run outside tmux on 2026-12-13.</span><span class="line">Fix:</span><span class="line">  Add to ~/.tmux.conf:</span><span class="line">  set -s extended-keys on</span><span class="line">  set -as terminal-features &#x27;xterm-256color:extkeys&#x27;</span><span class="line">  Then run: tmux source-file ~/.tmux.conf</span><span class="line">  Then detach and attach tmux again.</span><span class="line">  Your terminal does not send this key in the mode tmux asks for.</span><span class="line">  In your terminal settings, bind Shift+Enter to send this sequence: ESC [13;2u</span><span class="line">Run again: whichlayer --key shift+enter</span></pre>
 </section>
 <section class="scene" data-system="Shift kept" data-terminal="Shift kept, key bound" data-tmux="settings added">
 <h3>3. The fix in tmux.conf</h3>
-<pre tabindex="0" role="region" aria-label="3. The fix in tmux.conf, terminal output"><span class="line">$ cat ~/.tmux.conf</span>
-<span class="line">set -s extended-keys on</span>
-<span class="line">set -as terminal-features &#x27;xterm-256color:extkeys&#x27;</span></pre>
+<pre tabindex="0" role="region" aria-label="3. The fix in tmux.conf, terminal output"><span class="line">$ cat ~/.tmux.conf</span><span class="line">set -s extended-keys on</span><span class="line">set -as terminal-features &#x27;xterm-256color:extkeys&#x27;</span></pre>
 </section>
 <section class="scene" data-system="Shift kept" data-terminal="Shift kept" data-tmux="Shift kept" data-pass>
 <h3>4. Inside tmux again</h3>
-<pre tabindex="0" role="region" aria-label="4. Inside tmux again, terminal output"><span class="line">$ whichlayer</span>
-<span class="line">whichlayer: Shift+Enter, inside tmux.</span>
-<span class="line">Kitty protocol query: not supported.</span>
-<span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: CR  (hex 0d)</span>
-<span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span>
-<span class="line">Got: ESC [27;2;13~  (hex 1b 5b 32 37 3b 32 3b 31 33 7e)</span>
-<span class="line"> </span>
-<span class="line result">Result: PASS. Shift+Enter arrives with its modifier inside tmux. Nothing is broken at this layer. The app must request xterm modifyOtherKeys (CSI &gt; 4;2 m).</span>
-<span class="line">Compared with the run outside tmux on 2026-12-13.</span>
-<span class="line">Run again: whichlayer --key shift+enter</span>
-<span class="line">Last run: FAIL. This run: PASS.</span></pre>
+<pre tabindex="0" role="region" aria-label="4. Inside tmux again, terminal output"><span class="line">$ whichlayer</span><span class="line">whichlayer: Shift+Enter, inside tmux.</span><span class="line">Kitty protocol query: not supported.</span><span class="line">Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line">Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: CR  (hex 0d)</span><span class="line">Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.</span><span class="line">Got: ESC [27;2;13~  (hex 1b 5b 32 37 3b 32 3b 31 33 7e)</span><span class="line"> </span><span class="line result">Result: PASS. Shift+Enter arrives with its modifier inside tmux. Nothing is broken at this layer. The app must request xterm modifyOtherKeys (CSI &gt; 4;2 m).</span><span class="line">Compared with the run outside tmux on 2026-12-13.</span><span class="line">Run again: whichlayer --key shift+enter</span><span class="line">Last run: FAIL. This run: PASS.</span></pre>
 </section>
 </div>
 </main>
