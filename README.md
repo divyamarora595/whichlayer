@@ -128,7 +128,7 @@ Run on 2026-12-13 with Lighthouse 13.8.0, mobile setting, on a GitHub Linux runn
 | SEO | 91 |
 | Agentic Browsing | 50 |
 
-axe 4.14.1 found no violations. It could not judge colour contrast over the gradient, so that was worked out by hand: the lowest ratio is 7.5 to 1.
+axe 4.14.1 found no violations. It could not judge colour contrast over the gradient, so it was calculated separately from the page colours: the lowest ratio is 7.5 to 1.
 
 The full results are in [docs/audit](docs/audit).
 
