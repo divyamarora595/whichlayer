@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>whichlayer: which layer drops Shift from Shift+Enter?</title>
 <meta name="description" content="A terminal tool that finds whether your terminal or tmux drops the modifier from Shift+Enter.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%20role%3D%22img%22%20aria-label%3D%22whichlayer%20logo%22%3E%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230b0d10%22/%3E%20%3Cg%20fill%3D%22%23ece9e4%22%3E%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2272%22%20height%3D%2214%22%20rx%3D%227%22%20opacity%3D%22.9%22/%3E%20%3Crect%20x%3D%2224%22%20y%3D%2246%22%20width%3D%2272%22%20height%3D%2214%22%20rx%3D%227%22%20opacity%3D%22.65%22/%3E%20%3Crect%20x%3D%2224%22%20y%3D%2290%22%20width%3D%2272%22%20height%3D%2214%22%20rx%3D%227%22%20opacity%3D%22.4%22/%3E%20%3C/g%3E%20%3Crect%20x%3D%2238%22%20y%3D%2268%22%20width%3D%2272%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23ffb000%22/%3E%20%3C/svg%3E">
 <style>
 :root { --bg: #0b0d10; --text: #ece9e4; --muted: #b9b4ac; --amber: #ffb000;
   --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
@@ -15,6 +15,8 @@ body { margin: 0; background: var(--bg) radial-gradient(60rem 40rem at 80% 0, #3
 main { max-width: 60rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
 h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; margin: 0 0 1rem; }
 h2 { margin: 3rem 0 1rem; }
+.brand { display: flex; align-items: center; gap: .75rem; margin: 0 0 2.5rem; font: 700 1.4rem var(--mono); }
+.mark { width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff29; border-radius: 10px; }
 h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
 a, .amber { color: var(--amber); }
 code, pre { font-family: var(--mono); }
@@ -39,6 +41,15 @@ button.main { background: var(--amber); color: #14100a; border-color: var(--ambe
 <body>
 <main>
 <header>
+<p class="brand"><svg viewBox="0 0 128 128" class="mark" aria-hidden="true">
+  <rect width="128" height="128" rx="28" fill="#0b0d10"/>
+  <g fill="#ece9e4">
+    <rect x="24" y="24" width="72" height="14" rx="7" opacity=".9"/>
+    <rect x="24" y="46" width="72" height="14" rx="7" opacity=".65"/>
+    <rect x="24" y="90" width="72" height="14" rx="7" opacity=".4"/>
+  </g>
+  <rect x="38" y="68" width="72" height="14" rx="7" fill="#ffb000"/>
+</svg><span>which<span class="amber">layer</span></span></p>
 <h1>Which layer drops <span class="amber">Shift</span>?</h1>
 <p>Shift+Enter sends your unfinished prompt. <code>whichlayer</code> asks you to press the key,
 records the bytes, and says whether your terminal or tmux lost the modifier.</p>

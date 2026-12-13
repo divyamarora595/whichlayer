@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="whichlayer logo">
+  <rect width="128" height="128" rx="28" fill="#0b0d10"/>
+  <g fill="#ece9e4">
+    <rect x="24" y="24" width="72" height="14" rx="7" opacity=".9"/>
+    <rect x="24" y="46" width="72" height="14" rx="7" opacity=".65"/>
+    <rect x="24" y="90" width="72" height="14" rx="7" opacity=".4"/>
+  </g>
+  <rect x="38" y="68" width="72" height="14" rx="7" fill="#ffb000"/>
+</svg>

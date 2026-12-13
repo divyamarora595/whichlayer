@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="whichlayer: find which layer drops Shift from Shift+Enter">
+  <rect width="1200" height="300" rx="32" fill="#0b0d10"/>
+  <rect x="1" y="1" width="1198" height="298" rx="31" fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+  <g transform="translate(60 54) scale(1.5)">
+    <g fill="#ece9e4">
+      <rect x="0" y="12" width="88" height="17" rx="8.5" opacity=".9"/>
+      <rect x="0" y="39" width="88" height="17" rx="8.5" opacity=".65"/>
+      <rect x="0" y="93" width="88" height="17" rx="8.5" opacity=".4"/>
+    </g>
+    <rect x="17" y="66" width="88" height="17" rx="8.5" fill="#ffb000"/>
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace">
+    <text x="300" y="160" font-size="104" font-weight="700" fill="#ece9e4" textLength="600" lengthAdjust="spacingAndGlyphs">which<tspan fill="#ffb000">layer</tspan></text>
+    <text x="304" y="220" font-size="30" fill="#b9b4ac" textLength="820" lengthAdjust="spacingAndGlyphs">Find which layer drops Shift from Shift+Enter.</text>
+  </g>
+</svg>

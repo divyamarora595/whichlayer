@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "axe": "4.14.1",
   "page": "docs/index.html",
-  "passed": 33,
+  "passed": 34,
   "incomplete": [
     "color-contrast"
   ],

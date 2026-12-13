@@ -1,8 +1,31 @@
-# whichlayer
+<h1 align="center">
+  <img src="docs/banner.svg" alt="whichlayer" width="820">
+</h1>
 
-Find which layer drops Shift from Shift+Enter: the terminal or tmux.
+<p align="center">
+  <b>Shift+Enter sent your unfinished prompt? See whether your terminal or tmux dropped the Shift.</b>
+</p>
 
-![whichlayer inside tmux: Result FAIL, tmux drops the modifier, followed by the lines to add](docs/screenshots/3-tmux-drops.png)
+<p align="center">
+  <a href="https://github.com/divyamarora595/build-day-06/actions/workflows/test.yml"><img src="https://github.com/divyamarora595/build-day-06/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-ffb000" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS-ffb000" alt="Linux and macOS">
+  <img src="https://img.shields.io/badge/dependencies-none-ffb000" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb000" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#install-and-run">Install</a> &middot;
+  <a href="#features">Features</a> &middot;
+  <a href="#verdicts">Verdicts</a> &middot;
+  <a href="#compared-with-other-tools">Compare</a> &middot;
+  <a href="#known-limits">Limits</a> &middot;
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/3-tmux-drops.png" alt="whichlayer inside tmux: Result FAIL, tmux drops the modifier, followed by the lines to add" width="820">
+</p>
 
 ## Why it exists
 
@@ -118,11 +141,11 @@ To retake the screenshots on Linux: `cd scripts && npm install && npx playwright
 
 ## Checks on the docs page
 
-Run on 2026-12-13 with Lighthouse 13.8.0, mobile setting, on a GitHub Linux runner against a local server.
+Run on 2026-12-13 with Lighthouse 13.8.0, mobile setting, against a local server.
 
 | Category | Score |
 | --- | --- |
-| Performance | 91 to 100 over three runs |
+| Performance | 91 to 100 over four runs |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 91 |
