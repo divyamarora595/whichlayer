@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "lighthouse": "13.8.0",
+  "form": "mobile",
+  "scores": {
+    "Performance": 100,
+    "Accessibility": 100,
+    "Best Practices": 100,
+    "SEO": 91,
+    "Agentic Browsing": 50
+  }
+}
