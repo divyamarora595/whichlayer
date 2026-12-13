@@ -1,0 +1,14 @@
+$ whichlayer
+whichlayer: Shift+Enter, outside tmux.
+Kitty protocol query: supported.
+Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: ESC [13;2u  (hex 1b 5b 31 33 3b 32 75)
+Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+
+Result: PASS. Shift+Enter arrives with its modifier at your terminal. Nothing is broken at this layer. The app must request the kitty keyboard protocol (CSI > 1 u).
+Run again: whichlayer --key shift+enter
+Last run: FAIL. This run: PASS.
+$

@@ -1,0 +1,34 @@
+$ whichlayer
+whichlayer: Shift+Enter, inside tmux.
+Kitty protocol query: not supported.
+Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+
+Result: FAIL. Shift+Enter is correct outside tmux and lost inside. tmux drops the modifier.
+Compared with the run outside tmux on 2026-12-13.
+Fix:
+  Add to ~/.tmux.conf:
+  set -s extended-keys on
+  set -as terminal-features 'xterm-256color:extkeys'
+  Then run: tmux source-file ~/.tmux.conf
+  Then detach and attach tmux again.
+  Your terminal does not send this key in the mode tmux asks for.
+  In your terminal settings, bind Shift+Enter to send this sequence: ESC [13;2u
+Run again: whichlayer --key shift+enter
+$ 
+
+
+
+
+
+
+
+
+
+
+
+[0] 0:python*

@@ -1,0 +1,32 @@
+Got: CR  (hex 0d)
+Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: ESC [27;2;13~  (hex 1b 5b 32 37 3b 32 3b 31 33 7e)
+{
+  "key": "shift+enter",
+  "context": "tmux",
+  "verdict": "ok",
+  "passed": true,
+  "previous": "PASS",
+  "happened": "Shift+Enter arrives with its modifier inside tmux. Nothing is broken at this layer. The app must request xterm modifyOtherKeys (CSI > 4;2 m).",
+  "fix": [],
+  "warning": "",
+  "rerun": "whichlayer --key shift+enter",
+  "kitty_protocol": false,
+  "captures": {
+    "legacy": "0d",
+    "kitty": "0d",
+    "modifyOtherKeys": "1b5b32373b323b31337e"
+  },
+  "tmux": {
+    "version": "tmux 3.6",
+    "extended_keys": "on",
+    "extended_keys_format": "xterm",
+    "terminal_features": "xterm*:clipboard:ccolour:cstyle:focus:title\nscreen*:title\nrxvt*:ignorefkeys\nxterm-256color:extkeys",
+    "client_term": "xterm-256color",
+    "client_features": "bpaste,ccolour,clipboard,cstyle,extkeys,focus,title"
+  }
+}
+$ 
+[0] 0:python*

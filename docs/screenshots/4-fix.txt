@@ -1,0 +1,4 @@
+$ cat ~/.tmux.conf
+set -s extended-keys on
+set -as terminal-features 'xterm-256color:extkeys'
+$

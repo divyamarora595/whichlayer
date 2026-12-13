@@ -1,0 +1,15 @@
+$ whichlayer
+whichlayer: Shift+Enter, outside tmux.
+Kitty protocol query: not supported.
+Step 1 of 3, legacy mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 2 of 3, kitty mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+Step 3 of 3, modifyOtherKeys mode. Press Shift+Enter. No response? Wait 10 seconds. q quits.
+Got: CR  (hex 0d)
+
+Result: FAIL. Shift+Enter sends the same bytes as plain Enter in every mode. The terminal or the system drops the modifier. We cannot tell these two apart.
+Fix:
+  In your terminal settings, bind Shift+Enter to send this sequence: ESC [13;2u
+Run again: whichlayer --key shift+enter
+$
